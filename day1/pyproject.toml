@@ -1,0 +1,13 @@
+[project]
+name = "day1"
+version = "1.0"
+
+[build-system]
+requires = ["hatchling >= 1.26"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src"]
+
+[project.scripts]
+day1 = "src.day1:main"
