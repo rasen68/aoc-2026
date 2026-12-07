@@ -1,4 +1,4 @@
-# day 1 - Python
+# [day 2](src/day2.ts) - TypeScript
 
 Install: `npm run build; npm install -g .`
 
