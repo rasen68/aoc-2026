@@ -24,9 +24,9 @@ def solve(ids: list[int], *, part: int=0, debug: bool=False) -> tuple[int, int] 
 def main(argv: list[str] | None=None):
     ap = argparse.ArgumentParser()
     ap.add_argument('filename')
-    ap.add_argument("-1", "--part1", action='store_true')
-    ap.add_argument("-2", "--part2", action='store_true')
-    ap.add_argument("-d", "--debug", action='store_true')
+    ap.add_argument("-1", "--part1", action='store_true', help='part 1 only')
+    ap.add_argument("-2", "--part2", action='store_true', help='part 2 only')
+    ap.add_argument("-d", "--debug", action='store_true', help='debug output')
     args = ap.parse_args()
 
     f = sys.stdin if args.filename == '-' else open(args.filename, 'r')
