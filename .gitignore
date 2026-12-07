@@ -1,3 +1,10 @@
+# Python
 __pycache__/
+*.py[cod]
+
+# TypeScript
 dist/
 node_modules/
+
+# Rust
+target/
