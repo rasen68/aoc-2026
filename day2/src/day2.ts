@@ -40,10 +40,10 @@ function solve(filename: string, opts: Options) {
 		colors.push(toColor(char));
 	}
 
-    if ((!opts.part1 && !opts.part2) || opts.part1) {
+    if (opts.part1 || !opts.part2) {
 		part1(colors, opts.debug);
 	}
-    if ((!opts.part1 && !opts.part2) || opts.part2) {
+    if (opts.part2 || !opts.part1) {
 		part2(colors, opts.debug);
 	}
 }
