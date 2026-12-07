@@ -19,21 +19,6 @@ interface Options {
 	debug?: boolean;
 }
 
-const program = new Command()
-	.name('day2')
-	.version('1.0.0')
-	.option('-1, --part1', 'part 1 only')
-	.option('-2, --part2', 'part 2 only')
-	.option('-d, --debug', 'debug output')
-	.argument('<filename>')
-	.action(solve);
-try {
-	program.parse(process.argv);
-} catch (error) {
-	console.log(error);
-	process.exit(1);
-}
-
 function toColor(char: string): Color {
 	switch (char) {
 		case 'r': return Color.R;
@@ -110,3 +95,22 @@ function part2(input: Color[], debug: boolean | undefined) {
 	}
 	console.log(distance);
 }
+
+function main() {
+	const program = new Command()
+		.name('day2')
+		.version('1.0.0')
+		.option('-1, --part1', 'part 1 only')
+		.option('-2, --part2', 'part 2 only')
+		.option('-d, --debug', 'debug output')
+		.argument('<filename>')
+		.action(solve);
+	try {
+		program.parse(process.argv);
+	} catch (error) {
+		console.log(error);
+		process.exit(1);
+	}
+}
+
+main()

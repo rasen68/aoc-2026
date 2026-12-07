@@ -5,10 +5,10 @@ Install: `npm run build; npm install -g .`
 Usage: `day2 [-V/--version] [-h/--help] [-1/--part1] [-2/--part2] [-d/--debug] [filename or - for stdin]`
 
 Stats:
-- LOC: 97 (106 w/ blank & comment)
+- LOC: 106 (116 w/ blank & comment)
     - Solution: 40
     - Typescript boilerplate: 19
-    - CLI / parts / debug boilerplate: 38
+    - CLI / parts / debug boilerplate: 47
 - Complexity: Time O(n), space O(n)
 - Runtime: ~90ms on my input.txt
 
