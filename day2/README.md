@@ -2,7 +2,7 @@
 
 Install: `npm run build; npm install -g .`
 
-Usage: `day2 [-V/--version] [-h/--help] [-1/--part1] [-2/--part2] [-d/--debug] [filename or - for stdin]`
+Usage: `day2 [-V/--version] [-h/--help] [-1/--part1] [-2/--part2] [-d/--debug] {filename or - for stdin}`
 
 Stats:
 - LOC: 106 (116 w/ blank & comment)

@@ -13,3 +13,4 @@ Stats:
 
 Notes:
 - There is an optimization for not needing to check some of the line when the length you're trying > half of the line total length
+- I did not do anything nice for the CLI whatsoever

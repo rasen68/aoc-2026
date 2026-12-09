@@ -2,7 +2,7 @@
 
 Install: `pipx install .` or `uv tool install .`
 
-Usage: `day1 [-h/--help] [-1/--part1] [-2/--part2] [-d/--debug] [filename or - for stdin]`
+Usage: `day1 [-h/--help] [-1/--part1] [-2/--part2] [-d/--debug] {filename or - for stdin}`
 
 Stats:
 - LOC: 33 (44 w/ blank & comment)

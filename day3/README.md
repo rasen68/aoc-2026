@@ -2,7 +2,7 @@
 
 Install: `cargo install --path .`
 
-Usage: `day2  [-h/--help] [-1/--part1] [-2/--part2] [-d/--debug] [filename]`
+Usage: `day2  [-h/--help] [-1/--part1] [-2/--part2] [-d/--debug] filename`
 
 Stats:
 - LOC: 53 (67 w/ blank & comment)
