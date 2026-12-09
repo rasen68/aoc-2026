@@ -1,0 +1,110 @@
+#!/bin/bash
+
+# CLI
+usage() {
+	echo "Usage: day5 [-h] [-1] [-2] [-d] {filename}"
+	exit 1
+}
+while getopts "h12d" opt; do
+	case $opt in
+		h) usage ;;
+		1) part1=true ;;
+		2) part2=true ;;
+		d) debug=true ;;
+		\?) usage ;;
+	esac
+done
+file="${@:$OPTIND:1}"
+if ! [ "$file" ] || ! [ -f "$file" ]; then
+	if ! [ "$file" == '-' ]; then
+		usage
+	fi
+fi
+
+# Read buttons
+if [ "$file" == '-' ]; then
+	read input <&0
+else
+	read input <"$file"
+fi
+for button in ${input}; do
+	button="${button#"["}"
+	button="${button%"]"}"
+	buttons=( ${buttons[@]} "$button" )
+done
+if [ $debug ]; then
+	echo ${buttons[@]}
+fi
+
+# Global state we'll need
+declare -A depths seqs
+depths[0]=0
+seqs[0]=""
+
+# simple octal to stdout function
+octal() {
+	local decimal=$1
+	if (( $decimal < 8 )); then
+		echo -n $decimal
+	else
+		octal $(( decimal / 8 ))
+		echo -n $(( decimal % 8 ))
+	fi
+}
+
+# search options on one leaf node
+search() {
+	local current=$1
+	local depth=$2
+	local sequence="$3"
+	for b in "${buttons[@]}"; do
+		case $b in
+			[0-9]) new="$current""$b" ;;
+			"*"[0-9]) new=$(( $current $b )) ;;
+			"/"[0-9]) new=$(( $current $b )) ;;
+			bksp) new=${current%?} ;;
+			oct) new=$( octal $current ) ;;
+			[0-9]"->"[0-9])
+				new=${current//${b:0:1}/${b#[0-9]"->"}} ;;
+		esac
+		new=${new#0}
+		if (( ${#new} <= 4 )) && ! [ ${depths[${new:-0}]} ]; then
+			depths[$new]=$(( $depth + 1 ))
+			seqs[$new]="$sequence [$b]"
+			if [ $debug ]; then
+				echo $new: ${seqs[$new]}
+			fi
+		fi
+	done
+}
+
+# BFS
+depth=0
+sum=0
+while :; do
+	thisdepth=false
+	for key in "${!depths[@]}"; do
+		if [ ${depths[$key]} == $depth ]; then
+			sum=$(( $sum + $key ))
+			thisdepth=true
+			search $key ${depths[$key]} "${seqs[$key]}"
+		fi
+	done
+	# Part 1 is done
+	if [ $depth == 3 ]; then
+		if [ $part1 ] || ! [ $part2 ]; then
+			echo $sum
+		fi
+		if [ $part1 ] && ! [ $part2 ]; then
+			break
+		fi
+	fi
+	if [ $thisdepth == false ]; then
+		break
+	fi
+	depth=$(( $depth + 1 ))
+done
+# Part 2 final answer
+if [ $part2 ] || ! [ $part1 ]; then
+	echo $sum
+fi

@@ -7,12 +7,12 @@ Rules that I made up and can break if I want:
 - Each solution must be an installable CLI that can read from file or stdin and takes flags for solving only one part
 - Dependencies allowed only for CLI parsing, such as `clap`, `commander`
 
-Days / languages so far:
-1. Python
-2. Typescript (Node)
-3. Rust (solved, not CLI-ified)
-4. C# (.NET) (solved, not CLI-ified)
-5. Bash..?
+Days / languages so far, noting the CLI parser:
+1. Python (`argparse`)
+2. Typescript (Node) (`commander.js`)
+3. Rust (`clap`)
+4. C# (.NET) (`System.CommandLine`)
+5. Bash (`getopts`)
 6. ?
 7. ?
 8. ?
